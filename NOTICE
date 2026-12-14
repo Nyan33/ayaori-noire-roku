@@ -1,0 +1,17 @@
+Noire 六 / Noire Six — optional AyPlug 2 instrument for Ayaori
+
+Original instrument, editor, tests, First Take fixture, tools and documentation:
+Ayaori contributors, AGPL-3.0-only. See LICENSE. No warranty.
+
+The authored optional bridge declaration in sdk/ayeditor.h is GPL-3.0-only.
+Unmodified Ayaori C ABI headers and CMake helpers in sdk/vendor also retain
+GPL-3.0-only. See sdk/vendor/ORIGIN.md and LICENSES/GPL-3.0-only.txt.
+Section 13 of each code license permits that combination; applicable terms
+for each part remain intact. Supply matching Corresponding Source when
+distributing binaries. Neither Studio nor the public SDK is relicensed.
+
+The editor expects the matching runtime geometry, not embedded in code.
+Only NoireSix.glb is CC BY-SA 4.0; see resources/noire-six/NOTICE for
+its attribution, original location, fingerprint and license link.
+No Qt runtime is shipped; the host supplies a compatible dynamically
+linked Qt 6 Widgets build. No third-party samples or models are included.

@@ -1,0 +1,9 @@
+/build*/
+/out/
+/dist/
+/reference-sdk/
+__pycache__/
+*.ayplug.data/
+*.blend*
+*.wav
+*.tmp
