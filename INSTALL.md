@@ -9,8 +9,8 @@ host cannot run it. The scanner uses **Noire Six**, the portable ASCII name.
 1. Check the ZIP's SHA-256 against a value you already trust. Extract the
    whole archive into its own writable folder on a data drive, for example
    `D:\Music\Instruments\Noire`. Do not copy just a DLL. The archive has
-   a `NoireSix.ayplug/` folder, its DSP checksum, `SHA256SUMS` and the
-   corresponding `Source/` tree. Keep the model **inside** the plug-in.
+   a `NoireSix.ayplug/` folder, its DSP checksum, `SHA256SUMS` and
+   installed license notices. Keep the model **inside** the plug-in.
 2. In Studio: **Options → Plug-in folders… → Add folder…**. Select the
    folder **containing** `NoireSix.ayplug`, then **Apply and rescan**.
    Scanning reads the manifest without running native code.
@@ -49,6 +49,8 @@ acceleration. If no compatible editor can be approved, leave its optional
 checkbox clear. No separate app, plug-in download or network connection is
 required by the instrument.
 
-In the release ZIP, see `Source/README.md` for the playing map, build and
-tests, `Source/NOTICE` for code terms and the separate geometry notice in
+For the playing map, build and tests, download **Source code** on the matching
+[GitHub release](https://github.com/Nyan33/ayaori-noire-roku/releases). New
+bundles give the exact source URL and code terms in `NoireSix.ayplug/NOTICE`.
+See also the separate geometry notice in
 `NoireSix.ayplug/resources/noire-six/NOTICE` (CC BY-SA 4.0 for the GLB only).

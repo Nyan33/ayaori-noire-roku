@@ -76,7 +76,7 @@ if(NOIRE_EDITOR)
     target_link_libraries(noire_scene PUBLIC noire_contract Qt6::Widgets)
     set_target_properties(noire_scene PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
     set(noire_asset "${CMAKE_CURRENT_SOURCE_DIR}/resources/noire-six/NoireSix.glb")
-    # The binary ZIP includes a sibling Source/ tree and exactly one runtime mesh.
+    # Runtime binary ZIPs include exactly one mesh; corresponding source is separate.
     if(NOT EXISTS "${noire_asset}")
         set(noire_asset "${CMAKE_CURRENT_SOURCE_DIR}/../NoireSix.ayplug/resources/noire-six/NoireSix.glb")
     endif()

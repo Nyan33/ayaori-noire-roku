@@ -37,8 +37,10 @@ def check(source, tmp):
         names = z.namelist()
         if sum(n.endswith(".glb") for n in names) != 1 or len(names) != len(set(names)):
             raise AssertionError("Duplicate payload")
-        for key in ["Demo/First-Take.ayaori", "Source/NOTICE", "Source/Source.list", "Source/CMakeLists.txt",
-                    "Source/plugin/module.cpp", "Source/LICENSE", "SHA256SUMS"]:
+        if any(n.lower().startswith("source/") or n.lower().endswith((".zip", ".blend")) for n in names):
+            raise AssertionError("Source or private artwork in runtime ZIP")
+        for key in ["Demo/First-Take.ayaori", "NoireSix.ayplug/NOTICE", "NoireSix.ayplug/LICENSE",
+                    "NoireSix.ayplug/LICENSES/GPL-3.0-only.txt", "SHA256SUMS"]:
             if key not in names:
                 raise AssertionError(key)
         project = json.loads(z.read("Demo/First-Take.ayaori"))
@@ -51,9 +53,11 @@ def check(source, tmp):
             raise AssertionError("Wrong note or switch map")
         if project["slides"] != [[24, 480, 480, 76], [24, 1440, 240, 74]]:
             raise AssertionError("Wrong slide fixture")
-        template = z.read("Source/demo/First-Take.ayaori.in")
-        rejects(lambda: package.bind_demo(template.replace(b"@NOIRE_DSP_SHA256@", b"old"), pin))
-        rejects(lambda: package.bind_demo(template.replace(b"org.ayaori.", b"org.example."), pin))
+        template = (package.ROOT / "demo/First-Take.ayaori.in").read_bytes()
+        z.extractall(tmp / "installed")
+    assert package.collect(tmp / "installed" / source.name, target) == collect()
+    rejects(lambda: package.bind_demo(template.replace(b"@NOIRE_DSP_SHA256@", b"old"), pin))
+    rejects(lambda: package.bind_demo(template.replace(b"org.ayaori.", b"org.example."), pin))
     rejects(lambda: package.collect(path, "linux-x86_64" if target != "linux-x86_64" else "windows-x86_64"))
     for rel in ["manifest.json", "editor.json", package.MESH, "resources/noire-six/NOTICE",
                 json.loads((path / "manifest.json").read_bytes())["module"],

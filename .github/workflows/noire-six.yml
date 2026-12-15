@@ -116,8 +116,11 @@ jobs:
               if [[ "$os" == windows ]]; then suffix=dll; fi
               grep -Fxq "NoireSix.ayplug/NoireSix.$suffix" "$RUNNER_TEMP/noire-members-$os"
               grep -Fxq "NoireSix.ayplug/NoireSixEditor.$suffix" "$RUNNER_TEMP/noire-members-$os"
-              grep -Fxq 'Source/CMakeLists.txt' "$RUNNER_TEMP/noire-members-$os"
-              grep -Fxq 'Source/LICENSE' "$RUNNER_TEMP/noire-members-$os"
+              ! grep -Eiq '(^Source/|source\.(zip|tar|tgz)|\.blend)' "$RUNNER_TEMP/noire-members-$os" || exit 1
+              grep -Fxq 'NoireSix.ayplug/LICENSE' "$RUNNER_TEMP/noire-members-$os"
+              grep -Fxq 'NoireSix.ayplug/LICENSES/GPL-3.0-only.txt' "$RUNNER_TEMP/noire-members-$os"
+              unzip -p "$file" NoireSix.ayplug/NOTICE > "$RUNNER_TEMP/noire-notice-$os"
+              grep -Fxq "Corresponding source: https://github.com/$GH_REPO/archive/$GITHUB_SHA.zip" "$RUNNER_TEMP/noire-notice-$os"
               grep -Fxq 'NoireSix.ayplug/manifest.json' "$RUNNER_TEMP/noire-members-$os"
               grep -Fxq 'NoireSix.ayplug/editor.json' "$RUNNER_TEMP/noire-members-$os"
               grep -Fxq 'NoireSix.ayplug/resources/noire-six/NoireSix.glb' "$RUNNER_TEMP/noire-members-$os"

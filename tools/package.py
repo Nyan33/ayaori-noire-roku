@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
+import os
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +103,16 @@ def collect(path, target):
     suffix = ".dll" if target == "windows-x86_64" else ".so"
     dsp, ui = "NoireSix" + suffix, "NoireSixEditor" + suffix
     names = {dsp, ui, "manifest.json", "editor.json", MESH, "resources/noire-six/NOTICE"}
+    revision = os.environ.get("NOIRE_SOURCE_COMMIT")
+    if (ROOT / ".git").exists():
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        require(revision in (None, head), "Source revision differs from checkout")
+        revision = head
+    require(re.fullmatch(r"[a-f0-9]{40}", revision or ""), "Set NOIRE_SOURCE_COMMIT to the exact source archive commit")
+    notices = {name: read(ROOT / name) for name in ("LICENSE", "NOTICE", "LICENSES/GPL-3.0-only.txt")}
+    notices["NOTICE"] += ("\nCorresponding source: https://github.com/Nyan33/ayaori-noire-roku/archive/"
+                          + revision + ".zip\n").encode()
+    existing_notices = set()
     expected_dirs = {"resources", "resources/noire-six"}
     actual, dirs = {}, set()
     for entry in path.rglob("*"):
@@ -109,8 +121,15 @@ def collect(path, target):
         if entry.is_dir():
             dirs.add(name)
         else:
+            if name in notices:
+                require(read(entry) == notices[name], "Installed license or source notice mismatch")
+                existing_notices.add(name)
+                continue
             require(name in names, "Unexpected package file")
             actual[name] = read(entry)
+    require(not existing_notices or existing_notices == notices.keys(), "Incomplete installed notices")
+    if existing_notices:
+        expected_dirs.add("LICENSES")
     require(actual.keys() == names and dirs == expected_dirs, "Not a clean, complete .ayplug build")
     for item in (dsp, ui):
         binary(actual[item], target)
@@ -122,13 +141,13 @@ def collect(path, target):
     metadata(actual["editor.json"], dict(format="ayeditor", abi=1, id=ID, backend="qt6-widgets",
              processorSha256=pin, module=ui, sha256=digest(actual[ui]), asset=MESH, assetSha256=ART))
     require(read(path.with_suffix(".ayplug.sha256")).decode("ascii").strip() == pin, "Wrong DSP pin")
-    files = sources()
-    require(files["Source/resources/noire-six/NOTICE"] == actual["resources/noire-six/NOTICE"],
+    source_inventory = sources()
+    require(source_inventory["Source/resources/noire-six/NOTICE"] == actual["resources/noire-six/NOTICE"],
             "Mismatched geometry notice")
-    files.update({PACKAGE + "/" + key: value for key, value in actual.items()})
+    files = {PACKAGE + "/" + key: value for key, value in (actual | notices).items()}
     files[PACKAGE + ".sha256"] = (pin + "\n").encode()
-    files["INSTALL.md"] = files["Source/INSTALL.md"]
-    files["Demo/First-Take.ayaori"] = bind_demo(files["Source/demo/First-Take.ayaori.in"], pin)
+    files["INSTALL.md"] = source_inventory["Source/INSTALL.md"]
+    files["Demo/First-Take.ayaori"] = bind_demo(source_inventory["Source/demo/First-Take.ayaori.in"], pin)
     files["SHA256SUMS"] = "".join(f"{digest(blob)}  {n}\n" for n, blob in sorted(files.items())).encode()
     require(sum(map(len, files.values())) <= LIMIT, "Unexpected release size")
     return files

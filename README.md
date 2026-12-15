@@ -79,9 +79,12 @@ For Windows x64, use the matching 64-bit Qt toolchain and pass
 `--config Release` to the build, `-C Release` to CTest and use
 `build/Release/NoireSix.ayplug`. The package script refuses existing output,
 unknown files, mismatched identities and the CI-only graphics backend.
-It embeds matching code from `Source.list` and one runtime model inside
-the package. To rebuild from an extracted ZIP run these commands **inside
-Source/** and leave its sibling `NoireSix.ayplug/` in place.
+New release ZIPs contain one runtime model and the installed license notices,
+not a source tree. Open **Source code** on the matching
+[GitHub release](https://github.com/Nyan33/ayaori-noire-roku/releases), or use
+the exact commit archive linked in the release notes and installed NOTICE.
+Build from that checkout. If packaging an extracted source archive without
+Git metadata, set NOIRE_SOURCE_COMMIT to its full commit SHA.
 
 `NOIRE_SYSTEM_SDK=ON` selects an installed Ayaori SDK v2 (set `AyaoriSDK_DIR`).
 `NOIRE_EDITOR=OFF` builds just the processor and permits a build without
