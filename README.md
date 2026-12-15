@@ -7,6 +7,8 @@ on a real runtime mesh. Notes still sound with no editor or OpenGL context.
 
 [Release downloads](https://github.com/Nyan33/ayaori-noire-roku/releases) · [Install](INSTALL.md) · [First Take demo](demo/README.md) · [Licenses](NOTICE)
 
+![Noire Roku editor with Muted Power active on three strings](https://raw.githubusercontent.com/Nyan33/ayaori-noire-roku/main/docs/screenshots/noire-roku.png)
+
 > **Host compatibility:** The current public Ayaori release (alpha.2) cannot load external AyPlug 2 instruments. Use a Studio build that explicitly supports them. Noire Roku is an optional instrument, not a VST3 and not bundled with Studio.
 
 Each full ZIP includes **Demo/First-Take.ayaori**. Open it in Studio after
